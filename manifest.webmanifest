@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "HESTIA BLOSSOM",
+  "short_name": "Hestia",
+  "description": "Maison, routines et bien-être",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6f2",
+  "theme_color": "#b97883",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

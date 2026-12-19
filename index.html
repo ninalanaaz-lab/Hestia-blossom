@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b97883">
+<meta name="description" content="Ton espace personnel pour la maison et tes routines.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>HESTIA BLOSSOM</title>
+<style>
+:root{--rose:#b97883;--rose2:#ead0d2;--rose3:#f8eeee;--nude:#f7f1eb;--ink:#493b3b;--muted:#8b7776;--line:#eadfda;--white:#fffdfb;--green:#718575}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fbf6f2,#f6e9e8);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{padding:28px 18px 20px;text-align:center;background:linear-gradient(135deg,#f3dddd,#f8eee8);border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.18em;font-size:clamp(22px,5vw,31px);font-weight:650;color:#8e5963}.sub{font-size:12px;letter-spacing:.13em;color:var(--muted);margin-top:6px}
+main{max-width:920px;margin:0 auto;padding:16px 13px 60px}.intro{background:#fffaf7;border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin:0 0 14px;line-height:1.5;font-size:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;position:sticky;top:0;background:#fbf6f2;z-index:2}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fffaf7;color:var(--muted);padding:9px 13px;border-radius:30px;font-size:13px}
+nav button.active{background:var(--rose);color:white;border-color:var(--rose)}
+section.panel{display:none}section.panel.active{display:block}
+h2{font-size:20px;font-weight:650;margin:13px 2px 5px;color:#80545c}h3{font-size:15px;margin:0 0 9px;color:#80545c}
+.note{font-size:12px;color:var(--muted);margin:0 2px 13px;line-height:1.45}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #6b42420a}
+.day{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start}.dayname{font-weight:700;color:#9b626d}.day small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+.task{display:flex;align-items:flex-start;gap:9px;margin:8px 0;font-size:14px;line-height:1.4}.task input{accent-color:var(--rose);width:17px;height:17px;margin:1px 0 0;flex:0 0 auto}.task.done span{text-decoration:line-through;color:#a99a96}
+.tag{display:inline-block;font-size:10px;padding:3px 7px;border-radius:20px;background:var(--rose3);color:#95616a;margin-left:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+button.action{border:0;background:var(--rose);color:white;border-radius:10px;padding:9px 12px;font-size:13px}
+button.ghost{border:1px solid var(--line);background:#fffaf7;color:var(--muted);border-radius:10px;padding:8px 11px;font-size:12px}
+input[type=text],select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffdfb;color:var(--ink);font:inherit;width:100%;margin:5px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calday{background:#fbf3f1;border:1px solid var(--line);border-radius:11px;padding:9px 4px;text-align:center;min-width:0}.calday strong{display:block;font-size:11px;color:#80545c}.calday span{display:block;font-size:11px;color:var(--muted);margin-top:4px}.calday.current{background:#b97883;border-color:#b97883}.calday.current strong,.calday.current span{color:white}.task b{color:#80545c}.progress{height:7px;border-radius:9px;background:#f0e5e1;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--rose);width:0}
+.mini{font-size:12px;color:var(--muted)}.pill{background:#f6e9e8;border-radius:12px;padding:10px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#a18b87;font-size:11px;padding:22px}
+@media(max-width:540px){.day{grid-template-columns:72px 1fr}.card{padding:12px}.intro{font-size:13px}.calendar{gap:3px}.calday{padding:8px 2px}.calday strong,.calday span{font-size:9px}}
+ 
+.planner-board{background:#51251f;border-radius:22px;padding:16px;color:#fff2e8;margin:14px 0 18px;box-shadow:0 8px 24px #51251f18}
+.planner-heading{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 14px}
+.planner-kicker{font-size:9px;letter-spacing:.24em;color:#e8b9aa}.planner-heading h3{font-family:Georgia,serif;font-size:26px;letter-spacing:.03em;color:#fff0e7;margin:3px 0}.planner-range{font-size:11px;color:#e7c8bb}.planner-flower{font-size:32px;color:#f4c2b7}
+.planner-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.planner-day{background:#fff1e5;border-radius:15px;min-height:140px;padding:11px;color:#4e302d;border:2px solid transparent;min-width:0}
+.planner-day.today{border-color:#e6a49c;box-shadow:0 0 0 2px #f5c9c1}.planner-day.lightday{background:#f8d1c9}
+.planner-dayhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e9d4c8;padding-bottom:7px;margin-bottom:7px;gap:5px}
+.planner-dayhead strong{font-family:Georgia,serif;font-size:15px;color:#6c3934}.planner-dayhead span{font-size:10px;color:#9b716a;white-space:nowrap}
+.planner-task{display:flex;gap:6px;align-items:flex-start;font-size:11px;line-height:1.35;margin:7px 0}.planner-task input{accent-color:#b97883;width:14px;height:14px;flex:0 0 auto;margin:0}.planner-task b{color:#783f43}.planner-task.done span{text-decoration:line-through;color:#b59a91}.planner-empty{font-size:11px;color:#b79a8e;font-style:italic}
+.planner-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.planner-note{background:#f6c9c0;border-radius:15px;padding:11px;color:#573531;min-height:115px}.planner-note h4{font-family:Georgia,serif;font-size:15px;margin:0 0 8px;color:#713e42}.planner-note .task{font-size:11px}.planner-note input[type=text]{font-size:11px;padding:7px;margin:3px 0}.planner-add{display:flex;gap:5px;align-items:center}.planner-add .action{padding:6px 10px}.planner-note.mantra{background:#fff1e5}.planner-entry{display:flex;gap:6px;align-items:center;font-size:11px;margin:6px 0}.planner-entry input{accent-color:#b97883}.delete-mini{border:0;background:transparent;color:#9e6266;font-size:15px;padding:0 4px;cursor:pointer;margin-left:auto}.task-delete{border:0;background:transparent;color:#b97883;font-size:12px;padding:0 3px;margin-left:auto;cursor:pointer}
+@media(min-width:700px){.planner-days{grid-template-columns:repeat(4,minmax(0,1fr))}.planner-side{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.planner-days{grid-template-columns:1fr}.planner-side{grid-template-columns:1fr}.planner-day{min-height:unset}}
+</style>
+</head>
+<body>
+<header><div class="brand">HESTIA BLOSSOM</div><div class="sub">MA MAISON · MES ROUTINES · MON ÉQUILIBRE</div></header>
+<main>
+<div class="intro">Un espace doux et simple pour organiser la maison et prendre soin de toi. Coche les tâches au fur et à mesure : ta progression est conservée sur cet appareil.</div>
+<nav id="nav">
+<button class="active" data-tab="semaine">Ma semaine</button><button data-tab="journee">Ma journée</button><button data-tab="periodique">À faire périodiquement</button><button data-tab="soins">Mes soins</button><button data-tab="envies">Mes envies</button>
+</nav>
+
+<section class="panel active" id="semaine">
+<h2>Mon planning de la semaine</h2><p class="note">Un planning visuel inspiré de ton modèle, avec les dates de la semaine en cours, les tâches réparties par jour et tes espaces de notes.</p>
+<div class="planner-board">
+  <div class="planner-heading"><div><div class="planner-kicker">HESTIA BLOSSOM</div><h3>My weekly planner</h3><div id="calendarRange" class="planner-range"></div></div><div class="planner-flower">✿</div></div>
+  <div id="week" class="planner-days"></div>
+  <div class="planner-side">
+    <div class="planner-note"><h4>To-do list</h4><div id="plannerTodo"></div><div class="planner-add"><input id="plannerTodoInput" type="text" placeholder="Ajouter une tâche"><button class="action" onclick="addPlannerItem('todo')">+</button></div></div>
+    <div class="planner-note"><h4>Habit tracker</h4><div id="plannerHabits"></div><div class="planner-add"><input id="plannerHabitInput" type="text" placeholder="Ajouter une habitude"><button class="action" onclick="addPlannerItem('habit')">+</button></div></div>
+    <div class="planner-note"><h4>Top priorities</h4><div id="plannerPriorities"></div><div class="planner-add"><input id="plannerPriorityInput" type="text" placeholder="Ajouter une priorité"><button class="action" onclick="addPlannerItem('priority')">+</button></div></div>
+    <div class="planner-note mantra"><h4>Today's mantra</h4><input id="plannerMantra" type="text" placeholder="Une petite phrase pour ta semaine" onchange="localStorage.setItem('hb_mantra',this.value)"></div>
+  </div>
+</div>
+<div class="card"><h3>Progression de la semaine</h3><div class="mini" id="weekCount">0 tâche cochée</div><div class="progress"><div id="weekBar"></div></div><p class="mini">Les cases peuvent être décochées à tout moment.</p><button class="ghost" onclick="resetChecks('week')">Réinitialiser les cases de la semaine</button></div>
+</section>
+
+<section class="panel" id="journee">
+<h2>Ma checklist du jour</h2>
+<p class="note" id="todayLabel">Les petites habitudes et les tâches prévues pour aujourd'hui.</p>
+<div class="card"><div class="row"><div><h3 id="todayTitle">Aujourd'hui</h3><div class="mini" id="todayDate"></div></div><button class="ghost" onclick="clearToday()">Vider les coches du jour</button></div>
+<div id="todayTasks"></div>
+<div class="progress"><div id="todayBar"></div></div><div class="mini" id="todayCount"></div>
+</div>
+</section>
+
+<section class="panel" id="periodique">
+<h2>Mes tâches périodiques & grands rangements</h2><p class="note">Elles ne sont pas à faire toutes la même semaine. On les intègre seulement lorsqu'elles arrivent à échéance, de préférence pendant une vraie journée de crèche si elles demandent de la concentration.</p>
+<div class="grid">
+<div class="card"><h3>Grands rangements</h3>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Bahut du salon</b> — ranger les 4 compartiments en deux petites séances, lorsque Kenzi est à la crèche.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Grand placard du hall</b> — vérifier et ranger si nécessaire.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Placard blanc ouvert du hall</b> — vérifier et ranger si nécessaire.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Placards de cuisine</b> — avancer petit à petit, un placard à la fois quand tu as le temps.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Armoires de Kenzi et la tienne</b> — petit rangement et remise en ordre.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span><b>Bureau de la chambre</b> — grand tri à revoir après le déplacement éventuel de tes produits.</span></div>
+</div>
+<div class="card"><h3>Maison : entretien périodique</h3>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Vitres du salon, fenêtre/porte du hall et fenêtre/porte de la chambre.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Intérieur du meuble à chaussures.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Interrupteurs du salon, du hall et des toilettes — à nettoyer ensemble.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Murs et porte/poignée des toilettes.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Murs de la salle de bain.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Machine à laver, intérieur et extérieur.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Fenêtre de la cuisine.</span></div>
+</div>
+<div class="card"><h3>Cuisine : entretien hebdomadaire</h3>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Nettoyage approfondi de la plaque/cuisson.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Essuyer les façades des placards.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Essuyer le réfrigérateur ; grand nettoyage si nécessaire.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Nettoyer le micro-ondes.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Nettoyer la machine à café.</span></div>
+</div>
+<div class="card"><h3>Salle de bain & toilettes</h3>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Robinetterie de la salle de bain.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Lavabo.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Sol de la salle de bain.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Serviettes — changement.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Intérieur et extérieur des toilettes, lunette, robinet et sol.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Dépoussiérer les surfaces des toilettes.</span></div>
+</div>
+<div class="card"><h3>Terrasse & textiles</h3>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Rincer le sol de la terrasse.</span></div>
+<div class="task"><input type="checkbox" data-group="periodic"><span>Petit balcon — à faire en même temps que la chambre.</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="soins">
+<h2>Mes soins</h2><p class="note">On garde une routine simple. Les fréquences de soins peuvent être ajustées ensemble sans surcharger tes journées.</p>
+<div class="grid">
+<div class="card"><h3>Skincare</h3><div class="pill">Produits actuels : Adaferin · sérum Touché (acide hyaluronique + niacinamide) · crème Touché · SPF 50 Touché.</div>
+<div class="task"><input type="checkbox" data-group="care"><span>Matin : routine douce + hydratation + SPF 50.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Soir : routine du soir selon le planning Adaferin / hydratation déjà établi.</span></div>
+<p class="mini">ACM Azéane : à ajouter à la liste d'achats, pas encore dans la routine.</p></div>
+<div class="card"><h3>Cheveux</h3>
+<div class="task"><input type="checkbox" data-group="care"><span>Brushing maison de temps en temps, sans routine compliquée.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Huile de coco occasionnellement, si tu en as envie.</span></div>
+</div>
+<div class="card"><h3>Douche & corps</h3>
+<div class="task"><input type="checkbox" data-group="care"><span>Douche complète : dimanche et jeudi.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Douche rapide selon ton besoin.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Crème Nivea après la douche / quand tu en ressens le besoin.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Gommage du corps pendant une douche complète.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Épilation moustache et menton.</span></div>
+<div class="task"><input type="checkbox" data-group="care"><span>Épilation aisselles et parties intimes.</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="envies">
+<h2>Mes envies pour la maison</h2><p class="note">Une petite liste privée pour garder les achats et idées, sans les oublier.</p>
+<div class="card"><h3>À acheter / à prévoir</h3><div class="task"><input type="checkbox" data-group="wishlist"><span>Grand placard de salle de bain pour ranger les serviettes — à acheter/installer.</span></div><div class="task"><input type="checkbox" data-group="wishlist"><span>ACM Azéane — soin à acheter.</span></div></div>
+<div class="card"><h3>Ajouter une envie</h3><input id="wishText" type="text" placeholder="Ex. panier de rangement pour le salon"><div class="row"><select id="wishRoom"><option>Maison</option><option>Salon</option><option>Cuisine</option><option>Chambre</option><option>Salle de bain</option><option>Hall</option><option>Soins personnels</option></select><button class="action" onclick="addWish()">Ajouter</button></div><div id="wishList"></div></div>
+</section>
+<footer>HESTIA BLOSSOM · Un pas à la fois 🌷</footer>
+</main>
+<script>
+const weekData=[
+["Dimanche","Crèche",["<b>Chambre</b> : changer les draps des deux lits","<b>Salle de bain</b> : changer les serviettes et nettoyer le lavabo","<b>Maison</b> : laver les sols","<b>Hall</b> : dessus du meuble à chaussures, vide-poches et décoration","<b>Soins</b> : douche complète"]],
+["Lundi","Maison",["<b>Chambre</b> : rangement léger et remise en ordre des armoires","<b>Petit balcon</b> : nettoyer en même temps que la chambre","<b>Salon</b> : dépoussiérer et remettre en ordre si besoin"]],
+["Mardi","Crèche",["<b>Salle de bain</b> : robinetterie, lavabo et sol","<b>Toilettes</b> : extérieur, lunette, robinet et sol","<b>Grand rangement</b> : une tâche ciblée si elle est à faire"]],
+["Mercredi","Maison",["<b>Maison</b> : laver les sols","<b>Cuisine</b> : plaque, micro-ondes, réfrigérateur et façades selon le besoin","<b>Terrasse</b> : rincer le sol et ramasser les besoins de Youska si nécessaire"]],
+["Jeudi","Crèche",["<b>Toilettes</b> : dépoussiérer et vérifier les surfaces","<b>Interrupteurs</b> : salon, hall et toilettes, ensemble si besoin","<b>Soins</b> : douche complète"]],
+["Vendredi","Très léger",["<b>Intérieur</b> : petit rangement et surfaces visibles, seulement si tu en as envie"]],
+["Samedi","Très léger",["<b>Maison</b> : les bases quotidiennes uniquement, puis repos"]]
+];
+const dailyHabits=[
+["<b>Salon</b>",["Ranger les jouets avant le coucher","Nettoyer la table à manger après utilisation","Aspirer les tapis du salon et sous la table"]],
+["<b>Cuisine</b>",["Faire la vaisselle après les repas et la cuisine","Essuyer le plan de travail après utilisation","Ranger le petit bar et le coin café","Laisser l'évier vide avant de dormir"]],
+["<b>Chambre</b>",["Faire les deux lits le matin","Ranger un peu le bureau"]],
+["<b>Lessive</b>",["Mettre le linge sale dans le panier","Lancer une machine quand une charge est prête","Étendre le linge dès que la machine est terminée","Plier et ranger lorsque le linge est sec"]],
+["<b>Toilettes</b>",["Nettoyer l'intérieur de la cuvette"]],
+["<b>Terrasse</b>",["Ramasser les besoins de Youska si nécessaire"]]
+];
+const dayNames=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+function dateOnly(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function sundayStart(d){let x=dateOnly(d);x.setDate(x.getDate()-x.getDay());return x}
+function formatDate(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+function renderCalendar(){
+ const now=new Date(),start=sundayStart(now),monday=new Date(start);monday.setDate(start.getDate()+1);
+ const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+ document.getElementById('calendarRange').textContent=`${monday.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} — ${sunday.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`;
+}
+function renderWeek(){
+ const now=new Date(),start=sundayStart(now),week=document.getElementById('week');week.innerHTML='';
+ const order=[1,2,3,4,5,6,0];
+ order.forEach((dayIndex,pos)=>{
+   let date=new Date(start);date.setDate(start.getDate()+dayIndex);
+   let d=weekData[dayIndex],card=document.createElement('div');
+   card.className='planner-day'+(dateKey(date)===dateKey(now)?' today':'')+(dayIndex===5||dayIndex===6?' lightday':'');
+   let rows=d[2].map((t,j)=>{let id='week_'+dateKey(date)+'_'+j;return `<label class="planner-task"><input type="checkbox" data-id="${id}"><span>${t}</span></label>`}).join('');
+   card.innerHTML=`<div class="planner-dayhead"><strong>${d[0]}</strong><span>${formatDate(date)}</span></div><div class="planner-daybody">${rows||'<span class="planner-empty">Journée libre</span>'}</div>`;
+   week.appendChild(card);
+ });
+ week.querySelectorAll('input[type=checkbox]').forEach(el=>{el.checked=localStorage.getItem('hb_'+el.dataset.id)==='1';el.closest('.planner-task').classList.toggle('done',el.checked);el.addEventListener('change',()=>{localStorage.setItem('hb_'+el.dataset.id,el.checked?'1':'0');el.closest('.planner-task').classList.toggle('done',el.checked);updateProgress()})});
+ updateProgress();applyTaskDeletion(week);
+}
+function renderToday(){
+ const now=new Date(),day=now.getDay(),date=dateKey(now),wrap=document.getElementById('todayTasks');
+ document.getElementById('todayTitle').textContent="Ma checklist du "+dayNames[day].toLowerCase();
+ document.getElementById('todayDate').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ wrap.innerHTML='';
+ let groups=[...dailyHabits,["<b>Tâches prévues aujourd'hui</b>",weekData[day][2].map(x=>x.replace(/<[^>]*>/g,''))]];
+ groups.forEach((g,gi)=>{let h=document.createElement('h3');h.innerHTML=g[0];h.style.marginTop='14px';wrap.appendChild(h);g[1].forEach((t,j)=>{let l=document.createElement('label');l.className='task';let id=`today_${date}_${gi}_${j}`;l.innerHTML=`<input type="checkbox" data-id="${id}"><span>${t}</span>`;wrap.appendChild(l)})});
+ wrap.querySelectorAll('input').forEach(el=>{el.checked=localStorage.getItem('hb_'+el.dataset.id)==='1';el.closest('.task').classList.toggle('done',el.checked);el.addEventListener('change',()=>{localStorage.setItem('hb_'+el.dataset.id,el.checked?'1':'0');el.closest('.task').classList.toggle('done',el.checked);updateToday()})});updateToday();applyTaskDeletion(wrap);
+}
+function updateToday(){let a=[...document.querySelectorAll('#todayTasks input')],n=a.filter(x=>x.checked).length;document.getElementById('todayCount').textContent=`${n} tâche${n>1?'s':''} cochée${n>1?'s':''} sur ${a.length}`;document.getElementById('todayBar').style.width=(a.length?n/a.length*100:0)+'%'}
+function clearToday(){document.querySelectorAll('#todayTasks input').forEach(el=>{localStorage.removeItem('hb_'+el.dataset.id);el.checked=false;el.closest('.task').classList.remove('done')});updateToday()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function updateProgress(){let all=[...document.querySelectorAll('#week input')],done=all.filter(x=>x.checked).length;document.getElementById('weekCount').textContent=`${done} tâche${done>1?'s':''} cochée${done>1?'s':''} sur ${all.length}`;document.getElementById('weekBar').style.width=(all.length?done/all.length*100:0)+'%'}
+function resetChecks(group){document.querySelectorAll(`input[data-group="${group}"]`).forEach(el=>{el.checked=false;el.closest('.task').classList.remove('done')});updateProgress()}
+renderCalendar();renderWeek();renderToday();renderPlannerExtras();applyTaskDeletion(document);
+
+function renderPlannerList(kind){
+ const map={todo:['plannerTodo','hb_planner_todo'],habit:['plannerHabits','hb_planner_habit'],priority:['plannerPriorities','hb_planner_priority']};
+ const [id,key]=map[kind],el=document.getElementById(id),items=JSON.parse(localStorage.getItem(key)||'[]');el.innerHTML='';
+ items.forEach((item,i)=>{let row=document.createElement('div');row.className='planner-entry';row.innerHTML=`<input type="checkbox" ${item.done?'checked':''}><span>${escapeHtml(item.text)}</span><button class="delete-mini" aria-label="Supprimer">×</button>`;row.querySelector('input').addEventListener('change',e=>{items[i].done=e.target.checked;localStorage.setItem(key,JSON.stringify(items));renderPlannerList(kind)});row.querySelector('button').addEventListener('click',()=>{items.splice(i,1);localStorage.setItem(key,JSON.stringify(items));renderPlannerList(kind)});el.appendChild(row)});
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addPlannerItem(kind){
+ const map={todo:['plannerTodoInput','hb_planner_todo'],habit:['plannerHabitInput','hb_planner_habit'],priority:['plannerPriorityInput','hb_planner_priority']};
+ const [inputId,key]=map[kind],input=document.getElementById(inputId);if(!input.value.trim())return;
+ const items=JSON.parse(localStorage.getItem(key)||'[]');items.push({text:input.value.trim(),done:false});localStorage.setItem(key,JSON.stringify(items));input.value='';renderPlannerList(kind);
+}
+function applyTaskDeletion(root=document){
+ root.querySelectorAll('.task,.planner-task').forEach((row,i)=>{
+   if(row.dataset.deleteReady)return;
+   const textEl=row.querySelector('span');if(!textEl)return;
+   const clean=textEl.textContent.trim();const key='hb_removed_'+clean;
+   if(localStorage.getItem(key)==='1'){row.remove();return}
+   const btn=document.createElement('button');btn.className='task-delete';btn.type='button';btn.textContent='×';btn.title='Supprimer cette tâche';
+   btn.addEventListener('click',()=>{localStorage.setItem(key,'1');row.remove();updateProgress();if(document.getElementById('todayTasks').contains(row))updateToday()});
+   row.appendChild(btn);row.dataset.deleteReady='1';
+ });
+}
+function renderPlannerExtras(){
+ ['todo','habit','priority'].forEach(renderPlannerList);
+ document.getElementById('plannerMantra').value=localStorage.getItem('hb_mantra')||'';
+}
+
+function addWish(){let inp=document.getElementById('wishText'),room=document.getElementById('wishRoom');if(!inp.value.trim())return;let arr=JSON.parse(localStorage.getItem('hb_wishes')||'[]');arr.push({text:inp.value.trim(),room:room.value,done:false});localStorage.setItem('hb_wishes',JSON.stringify(arr));inp.value='';renderWishes()}
+function renderWishes(){let el=document.getElementById('wishList'),arr=JSON.parse(localStorage.getItem('hb_wishes')||'[]');el.innerHTML='';arr.forEach((w,i)=>{let l=document.createElement('label');l.className='task';l.innerHTML=`<input type="checkbox" ${w.done?'checked':''}><span>${w.text} <span class="tag">${w.room}</span></span>`;l.querySelector('input').addEventListener('change',e=>{arr[i].done=e.target.checked;localStorage.setItem('hb_wishes',JSON.stringify(arr));renderWishes()});let del=document.createElement('button');del.className='task-delete';del.textContent='×';del.title='Supprimer';del.addEventListener('click',()=>{arr.splice(i,1);localStorage.setItem('hb_wishes',JSON.stringify(arr));renderWishes()});l.appendChild(del);el.appendChild(l)})}
+renderWishes();applyTaskDeletion(document);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
